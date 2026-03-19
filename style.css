@@ -1,0 +1,366 @@
+:root {
+  --primary: #ffffff;
+  --bg: rgb(44, 62, 80);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: #fff;
+  display: flex; /* Tambahkan ini */
+  flex-direction: column; /* Tambahkan ini */
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem 7%;
+  align-items: center;
+  background-color: rgb(255, 255, 255);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+}
+
+.navbar .navbar-logo {
+  font-size: 2rem;
+  font-weight: 600;
+  color: black;
+  font-style: italic;
+}
+
+.navbar .navbar-logo span {
+  color: #0000ff;
+}
+
+.navbar .navbar-nav a {
+  color: #000000;
+  font-size: 1rem;
+  transition: font-size 0.3s ease-in-out;
+  display: inline-block;
+  margin: 0 0.6rem;
+}
+
+.navbar .navbar-nav a:hover {
+  font-size: 1.3rem;
+  font-weight: bolder;
+  color: #0000ff;
+}
+
+.navbar .navbar-extra a {
+  color: #000000;
+  margin: 0 0.5rem;
+  transform: scale(1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+}
+
+.navbar .navbar-extra a:hover {
+  transform: scale(1.5) rotate(5deg);
+  color: #0000ff;
+}
+
+#aja {
+  display: none;
+}
+
+/* laptop */
+@media (max-width: 1366px) {
+  html {
+    font-size: 80%;
+  }
+}
+/* hp */
+@media (max-width: 410px) {
+  html {
+    font-size: 50%;
+  }
+}
+
+/* tablet */
+@media (max-width: 768px) {
+  html {
+    font-size: 65%;
+  }
+
+  .kontak {
+    padding-top: 15rem; /* Tambahkan ini agar teks turun jauh dari Navbar */
+    padding-bottom: 5rem; /* Jarak bawah agar tidak nempel ke footer */
+  }
+
+  #aja {
+    display: inline-block;
+  }
+  .navbar .navbar-nav {
+    position: absolute;
+    top: 100%;
+    right: -100%; /* Sembunyi di kanan */
+    background-color: rgba(0, 0, 0, 0.9);
+    width: 25rem;
+    height: 100vh;
+    transition: 0.3s; /* Tambahkan ini supaya ada efek geser halus */
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+  }
+
+  .navbar .navbar-nav a:hover {
+    font-size: 3rem;
+    font-weight: bolder;
+    color: #0000ff;
+  }
+
+  .navbar .navbar-nav.active {
+    right: 0;
+  }
+
+  .navbar .navbar-nav a {
+    color: white; /* Supaya teks kelihatan karena bg-nya hitam */
+    display: block;
+    margin: 1.5rem;
+    padding: 0.5rem;
+    font-size: 2rem;
+  }
+
+  .hero .konten {
+    padding: 0 20px;
+    margin-left: auto; /* Membuat konten di tengah */
+    margin-right: auto;
+    margin-top: 20%;
+  }
+}
+
+.hero span {
+  color: #0000ff;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-image: url("image/igor-karimov-9AmKnNZw3GA-unsplash.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 40%;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(44, 62, 80, 2) 10%,
+    rgba(255, 255, 255, 0) 50%
+  );
+}
+
+.hero .konten {
+  padding: 2rem 7%;
+  max-width: 60rem;
+}
+
+.hero .konten h1 {
+  font-size: 3em;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3, 0.5);
+  line-height: 1.2;
+}
+
+.about .ten {
+  font-size: 500%;
+  text-align: right;
+}
+
+.about {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 30%);
+  background-image: url("image/nick-hamze-V6wm5Z18obw-unsplash.jpg");
+  min-height: 100vh;
+  display: flex;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 10rem 5%;
+}
+
+.about p {
+  max-width: 70rem;
+  margin-right: auto;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3, 1);
+}
+
+.about .kronten {
+  line-height: 1.8;
+  text-align: right;
+}
+
+.about::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 40%;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(44, 62, 80, 2) 10%,
+    rgba(255, 255, 255, 0) 50%
+  );
+}
+
+/*hero*/
+.konten {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease-out;
+}
+
+/* Kondisi saat class 'active' muncul (setelah di-scroll) */
+.konten.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+.kronten {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease-out;
+}
+
+/* Kondisi saat class 'active' muncul (setelah di-scroll) */
+.kronten.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.proyek {
+  padding: 10rem 20px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  object-fit: cover;
+  height: 250px;
+  border-radius: 15px;
+}
+
+.card {
+  background: rgb(255, 255, 255);
+  width: 250px; /* Lebar tetap kartu */
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Bayangan lembut */
+  overflow: hidden; /* Agar konten tidak keluar dari radius */
+
+  /* KUNCI: Transisi halus agar gerakan tidak patah-patah */
+  transition: all 0.4s ease;
+
+  text-align: center; /* Teks di dalam kartu rata kiri */
+}
+.card .hed {
+  color: #000000;
+}
+
+.card .linked {
+  font-style: italic;
+  font-weight: bolder;
+}
+
+.card p {
+  color: #000000;
+}
+.card:hover {
+  background-color: #e2e2e6; /* Pastikan background tetap putih */
+
+  /* Bayangan jadi lebih tebal agar terlihat melayang */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+
+  /* GABUNGAN GERAKAN:
+       1. Membesar sedikit (scale 1.05 = 105%)
+       2. Geser ke atas sedikit (translateY -10px)
+    */
+  transform: scale(1.05) translateY(-10px) rotate(-5deg);
+}
+
+.card-wrapper {
+  display: flex;
+  justify-content: center; /* Kartu mulai dari tengah */
+  flex-wrap: wrap; /* Kalau penuh, otomatis pindah ke bawah */
+  gap: 30px; /* Jarak antar kartu */
+  margin-top: 30px; /* Jarak antara judul dan kartu */
+}
+
+.card .ours {
+  padding: 10rem 7%;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+}
+
+.proyek h1 {
+  font-family: "Segoe UI";
+  font-size: 3rem;
+  color: #fff;
+}
+
+.art {
+  min-height: 100vh;
+  display: flex;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 10rem 5%;
+  background-image: url(image/call.jpg);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 30%);
+}
+
+.art::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 20%;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(44, 62, 80, 2) 10%,
+    rgba(255, 255, 255, 0) 50%
+  );
+}
+
+.kontak {
+  display: grid;
+  margin-right: auto;
+  font-size: 2rem;
+  width: 100%;
+  margin: 0 auto;
+}
